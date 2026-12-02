@@ -49,6 +49,16 @@ soil raw=3205 (0%)  lux=1.8  temp=24.2C
 soil raw=3205 (0%)  lux=39.5  temp=23.8C
 ```
 
+## Planter
+
+A foam box with a drain hole in each corner, filled 8 in deep.
+
+<img src="photos/build/planter-inside.jpg" alt="Inside of the empty foam planter with arrows to the four corner drain holes" width="300">
+
+How the sensor, seeds and box sit outside. Silicone covers the sensor above its white line and all 3 box holes.
+
+![Side view of the planter with the soil sensor sealed above its white line, seeds 2 inches to the side, wires running to the box, silicone at the soil, probe and power holes, and the power cable's drip loop](diagrams/planter-setup.svg)
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
