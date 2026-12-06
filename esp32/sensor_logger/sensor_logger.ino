@@ -15,8 +15,8 @@
 // Copy secrets.example.h to secrets.h (same folder) and fill in your values.
 #include "secrets.h"
 
-const int SOIL_DRY_RAW = 3000; // raw ADC value in dry air, replace after calibrating
-const int SOIL_WET_RAW = 1200; // raw ADC value in a cup of water, replace after calibrating
+const int SOIL_DRY_RAW = 3200; // raw ADC value in dry air, after sealing
+const int SOIL_WET_RAW = 930;  // raw ADC value in a cup of water up to the white line, after sealing
 
 const int SOIL_PIN = 34;
 const int ONE_WIRE_PIN = 4;

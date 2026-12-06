@@ -49,6 +49,22 @@ soil raw=3205 (0%)  lux=1.8  temp=24.2C
 soil raw=3205 (0%)  lux=39.5  temp=23.8C
 ```
 
+## Calibration
+
+The silicone coating can shift the soil sensor's readings, so it was calibrated after the silicone cured:
+
+1. Set the reading interval to 10 seconds and uploaded the sketch.
+2. Held the sensor in open air and watched the raw soil value in the Serial Monitor until it settled. That's 0%.
+3. Stood the sensor in a cup of water up to its white line and waited about a minute for it to settle. That's 100%.
+4. Put both values in the sketch, set the interval back to 15 minutes and uploaded again.
+
+| Point | Raw reading |
+|---|---|
+| Dry air (0%) | 3200 |
+| Water to the white line (100%) | 930 |
+
+These are `SOIL_DRY_RAW` and `SOIL_WET_RAW` in `sensor_logger.ino`.
+
 ## Planter
 
 A foam box with a drain hole in each corner, filled 8 in deep.
