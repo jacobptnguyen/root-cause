@@ -7,9 +7,9 @@
   },
   "soil_pct": {
     "germination": { "min": 70, "max": 90, "verify": true, "source": null },
-    "leaf_growth": { "min": 60, "max": 80, "verify": true, "source": null },
-    "bulbing":     { "min": 60, "max": 80, "verify": true, "source": null },
-    "note": "No published source can give these, because the % is this sensor's own dry-air-to-water scale, not soil water content. Set them from your soil during the dry run. What sources do say: keep soil 'uniformly moist ... but not wet' (Penn State PlantVillage, https://plantvillage.psu.edu/topics/radish/infos); 'uneven moisture can cause radishes to crack or split' (UMN Extension, above)."
+    "leaf_growth": { "min": 60, "max": 90, "verify": true, "source": null },
+    "bulbing":     { "min": 60, "max": 90, "verify": true, "source": null },
+    "note": "No published source can give these, because the % is this sensor's own dry-air-to-water scale, not soil water content. Measured on December 6, 2026 in this planter: 17 before the first watering, 83-88 in the 2 hours after it drained, 79 at about 2 hours 15 minutes. So 90 is the max for every stage (a fresh watering reads up to 88), and the mins are a judgment call below that settled level, with no source. What sources do say: keep soil 'uniformly moist ... but not wet' (Penn State PlantVillage, https://plantvillage.psu.edu/topics/radish/infos); 'uneven moisture can cause radishes to crack or split' (UMN Extension, above)."
   },
   "dli_mol_per_m2_day": {
     "min": 12,

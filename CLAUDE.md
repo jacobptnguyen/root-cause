@@ -60,8 +60,8 @@ Check during the build:
   Properties. Strip GPS metadata from photos.
 
 ## Plan
-Build and calibrate, run a 2-day outdoor dry run, plant, grow 25-30 days acting on the emails and
-logging each watering with a weekly photo, then record root weight and diameter at harvest.
+Build and calibrate, run a 2-day outdoor dry run, plant, grow 25-30 days acting on the emails,
+logging each watering and taking a daily photo, then record root weight and diameter at harvest.
 
 Before planting:
 - Create `secrets.h` from `secrets.example.h`.

@@ -8,8 +8,8 @@ const EVENTS_SHEET = SHEET.getSheetByName('Events');
 const TARGETS = {
   soil_pct: {
     germination: { min: 70, max: 90 },
-    leaf_growth: { min: 60, max: 80 },
-    bulbing: { min: 60, max: 80 }
+    leaf_growth: { min: 60, max: 90 },
+    bulbing: { min: 60, max: 90 }
   },
   temp_c: { optimal_min: 10, optimal_max: 18, bolt_risk_above: 25 },
   dli_mol_per_m2_day: { min: 12, max: 15 },
@@ -17,7 +17,7 @@ const TARGETS = {
   stage_days: { germination: [0, 10], leaf_growth: [11, 15], bulbing: [16, 30] }
 };
 
-const PLANT_DATE = null; // 'YYYY-MM-DD', set on planting day
+const PLANT_DATE = '2026-12-06'; // 'YYYY-MM-DD', set on planting day
 
 function doPost(e) {
   const data = JSON.parse(e.postData.contents);

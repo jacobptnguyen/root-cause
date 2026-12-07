@@ -2,7 +2,7 @@
 
 An ESP32 sensor rig on one outdoor radish, with Claude agents that read soil, temperature and the forecast and email you only when the plant needs action.
 
-> **Work in progress.** The software is live and the rig is set up outside. Planting is next.
+> **Work in progress.** The software is live and the rig is set up outside, and the seeds went in on December 6, 2026.
 
 ## [▶ Live Dashboard](https://script.google.com/macros/s/AKfycbx87wgBGKjBVAz4Uc2H4hLzqI2A1MCnMBKmojhJhEQtthP3l5ge9Ou7GQwwO7SQyPo8/exec)
 
@@ -86,8 +86,9 @@ On December 6, 2026 the rig went outside:
 5. Ran the power cable to the power brick and plugged it in.
 6. Took the first reading at 5:37 pm: soil 17% and 14.5°C. The light read 176 lux because a work light was on.
 7. Watered slowly until water drained out the bottom.
+8. Sowed the radish seeds on top of the soil, without covering them.
 
-The planter on the left is my mom's, with no sensors. Both were watered the same way.
+The planter on the left is my mom's, with no sensors. Both were watered and sown the same way.
 
 <img src="photos/build/setup-outside.jpg" alt="The sensor box on a board resting on bricks beside the planter, with the soil sensor in the soil, the light sensor on a short stake, the temperature probe on a taller stake and the power cable running to the power brick" width="400">
 
@@ -104,6 +105,10 @@ The planter on the left is my mom's, with no sensors. Both were watered the same
 <img src="photos/build/drainage.jpg" alt="Water draining out under the planters onto the patio" width="400">
 
 *Water draining out the bottom of both planters, which means the soil is fully soaked.*
+
+<img src="photos/build/day-0.jpg" alt="Both planters from above on day 0, with the seeds sown on top of the soil" width="400">
+
+*Day 0, seen from above. My mom's planter is on the left and mine, with the sensors, is on the right. The seeds sit on top of the soil.*
 
 ## Mistakes caught during the build
 
