@@ -17,12 +17,13 @@ The backend, agents and dashboard are already deployed, so never suggest setting
 that POSTs to the webhook feeds the live agents and can send email.
 
 ## Hardware
-- Wired USB power from a wall brick kept indoors or covered. ESP32 Wi-Fi is 2.4 GHz only.
+- Wired USB power from a wall brick and extension cord that sit outside in the shade. The patio slopes
+  so planter drainage runs away from them.
 - Pins: soil AOUT to GPIO34, BH1750 SDA/SCL to GPIO21/22 (ADDR not connected), DS18B20 data to
   GPIO4 with a 4.7kΩ pull-up to 3V3. All sensors run from 3V3 and GND.
-- BH1750 sits inside the clear-lid box behind a matte tape diffuser. Never in an opaque box.
-- Soil and temperature cables exit through the glands. Power goes through a drilled, silicone-sealed
-  hole with a drip loop.
+- BH1750 is silicone-coated and mounted on a short stake in the planter, outside the box.
+- Each cable (soil, light, temperature, power) leaves the box through its own drilled hole sealed with
+  silicone. The box sits on a board resting on bricks.
 - Flash with a data-capable micro-USB cable. Charge-only cables fail.
 
 Check during the build:
@@ -31,7 +32,6 @@ Check during the build:
   from 3V3.
 - Some 38-pin ESP32 boards leave no free holes on one side of the breadboard. GPIO34, 4, 21, 22, 3V3
   and GND all have to be reachable.
-- A gland only seals around a round cable. Fill any gap around a flat or loose-wire cable with silicone.
 - A silicone cartridge needs a caulk gun. A squeeze tube doesn't.
 
 ## Sheet tabs

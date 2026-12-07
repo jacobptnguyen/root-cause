@@ -215,8 +215,9 @@ function fromTrigger_(e) {
   return !!e && ScriptApp.getProjectTriggers().some(t => t.getUniqueId() === e.triggerUid);
 }
 
+// No emails before planting: both scheduled jobs stay silent until PLANT_DATE is set.
 function checkAndAdvise(e) {
-  if (!fromTrigger_(e)) return;
+  if (!fromTrigger_(e) || !PLANT_DATE) return;
   const rows = logRows();
   if (rows.length < 1) return;
   const [time, soilPct, lux, tempC] = rows[rows.length - 1];
@@ -376,7 +377,7 @@ const REPORT_PROMPT = 'You write the daily report for one outdoor radish plant. 
   'Use only the numbers below, never invent a reading or a target, and say so if data is missing.\n\n';
 
 function sendDailyReport(e) {
-  if (!fromTrigger_(e)) return;
+  if (!fromTrigger_(e) || !PLANT_DATE) return;
   if (isPaused()) return;
   const since = Date.now() - 24 * 3600 * 1000;
   const rows = logRows().filter(r => r[0] instanceof Date && r[0].getTime() >= since);
