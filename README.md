@@ -110,6 +110,20 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 0, seen from above. My mom's planter is on the left and mine, with the sensors, is on the right. The seeds sit on top of the soil.*
 
+## Day 1
+
+<img src="photos/grow/day-1-no-reading-email.jpg" alt="Agent email on December 6: no sensor reading for 110 minutes, check the ESP32's power and Wi-Fi" width="400">
+
+*December 6: no sensor reading for 110 minutes. The ESP32 was still on.*
+
+<img src="photos/grow/day-1-shade-email.jpg" alt="Agent email on December 7 at 12:38 pm asking for shade at 33°C and 50,901 lux" width="400">
+
+*December 7, 12:38 pm: shade the plant to reduce bolting risk. A false alarm. The temperature probe was in direct sun (50,901 lux), so it read 33°C, much hotter than the air. The plant stayed where it was.*
+
+<img src="photos/grow/day-1.jpg" alt="Both planters from above on day 1, with a tape-wrapped plastic cup over the temperature probe" width="400">
+
+*Day 1, seen from above. After the shade email, I put a plastic cup over the temperature probe and wrapped it in brown tape so the sun can't heat the probe directly.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
