@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 530" width="860" height="530" role="img" aria-labelledby="ps-t"><title id="ps-t">Side view: foam planter with drain holes in each corner, the soil sensor in the middle sealed above its white line, 3 seeds 2 inches to the side, the light sensor on a short stake and sealed in silicone, the temperature probe on a tall stake, and the box on a board resting on bricks with each cable entering through its own sealed hole</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 530" width="860" height="530" role="img" aria-labelledby="ps-t"><title id="ps-t">Side view: foam planter with drain holes in each corner, the soil sensor in the middle sealed above its white line, 3 seeds 2 inches to the side, the light sensor on a short stake and sealed in silicone, the temperature probe on a tall stake inside an upside-down white paper cup with holes near its closed end that let hot air out, and the box on a board resting on bricks with each cable entering through its own sealed hole</title>
 <rect width="860" height="530" fill="#ffffff"/>
 <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#1b221d">
   <line x1="10" y1="382" x2="850" y2="382" stroke="#8a7a5c" stroke-width="2"/>
@@ -39,7 +39,14 @@
   <!-- tall stake with the temp probe above the soil -->
   <rect x="294" y="60" width="7" height="190" fill="#b08a5a"/>
   <rect x="303" y="104" width="9" height="34" rx="4" fill="#c4c9cc" stroke="#1b221d" stroke-width="1.5"/>
-  <text x="300" y="50" text-anchor="middle" font-size="13" font-weight="600">temp probe</text>
+  <!-- upside-down white paper cup over the probe: open end down, air holes near the closed end -->
+  <polygon points="297,92 319,92 325,150 291,150" fill="#ffffff" fill-opacity="0.6" stroke="#5d675f" stroke-width="2"/>
+  <circle cx="301" cy="100" r="2" fill="#5d675f"/>
+  <circle cx="308" cy="100" r="2" fill="#5d675f"/>
+  <circle cx="315" cy="100" r="2" fill="#5d675f"/>
+  <text x="300" y="20" text-anchor="middle" font-size="13" font-weight="600">temp probe</text>
+  <text x="300" y="36" text-anchor="middle" font-size="12" fill="#5d675f">in an upside-down white paper cup,</text>
+  <text x="300" y="51" text-anchor="middle" font-size="12" fill="#5d675f">holes near the closed end let hot air out</text>
 
   <!-- soil wires to the box -->
   <path d="M140 132 C140 40 410 20 430 236 L480 236" fill="none" stroke="#c0392b" stroke-width="3"/>

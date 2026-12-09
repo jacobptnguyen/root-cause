@@ -73,7 +73,7 @@ A foam box with a drain hole in each corner, filled 8 in deep.
 
 How the sensors and box sit outside, and where the seeds go. Each cable leaves the box through its own drilled hole. Silicone seals all 4 holes, the light sensor, and the soil sensor above its white line.
 
-![Side view of the planter with the soil sensor sealed above its white line, seeds 2 inches to the side, the sealed light sensor on a short stake, the temperature probe on a tall stake, the box on a board resting on bricks, and each cable entering the box through its own sealed hole](diagrams/planter-setup.svg)
+![Side view of the planter with the soil sensor sealed above its white line, seeds 2 inches to the side, the sealed light sensor on a short stake, the temperature probe on a tall stake inside an upside-down white paper cup with holes near its closed end that let hot air out, the box on a board resting on bricks, and each cable entering the box through its own sealed hole](diagrams/planter-setup.svg)
 
 ## Outdoor setup
 
@@ -123,6 +123,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 <img src="photos/grow/day-1.jpg" alt="Both planters from above on day 1, with a tape-wrapped plastic cup over the temperature probe" width="400">
 
 *Day 1, seen from above. After the shade email, I put a plastic cup over the temperature probe and wrapped it in brown tape so the sun can't heat the probe directly.*
+
+## Day 2
+
+<img src="photos/grow/day-2-shade-email.jpg" alt="Agent email on December 8 at 12:38 pm asking for shade at 47°C and 50,215 lux" width="400">
+
+*December 8, 12:38 pm: shade the plant, 47°C. Another false alarm, and worse than day 1. The brown tape soaked up the sun and the sealed cup trapped the heat around the probe.*
+
+<img src="photos/grow/day-2.jpg" alt="Both planters from above on day 2, with an upside-down white paper cup over the temperature probe" width="400">
+
+*Day 2, seen from above. I took off the taped plastic cup and put an upside-down white paper cup over the probe, with holes in the sides near the closed end. Air comes in the open bottom and leaves through the holes.*
 
 ## Mistakes caught during the build
 

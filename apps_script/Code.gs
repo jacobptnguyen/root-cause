@@ -204,8 +204,10 @@ function onCooldown() {
 }
 
 function sendPing_(message, footer) {
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'root-cause: update',
-    footer ? message + '\n\n' + footer : message);
+  const body = footer ? message + '\n\n' + footer : message;
+  // HTML body so Gmail doesn't hard-wrap the plain text mid-sentence.
+  const html = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'root-cause: update', body, { htmlBody: html });
   AGENT_LOG_SHEET.appendRow([new Date(), true, message]);
 }
 
