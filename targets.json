@@ -18,18 +18,29 @@
     "source": "C. Currey (Iowa State), greenhouse hydroponic radish DLI trial: root diameter peaked at 12-15 mol/m2/d; cracked roots rose above 15. Summarized in Greenhouse Grower, https://www.greenhousegrower.com/?p=165409. Caveat: greenhouse cultivars 'Crunchy King' and 'Red Castle', not outdoor Cherry Belle."
   },
   "temp_c": {
+    "probe": "Since the evening of December 9, 2026 the probe sits in the soil. Before that it was on a stake in the sun and read up to 47°C on a 21°C day.",
     "optimal_min": 10,
     "optimal_max": 18,
     "optimal_source": "Penn State PlantVillage: 'the optimum temperature for the growth of radishes is between 10 and 18°C (50-65°F).' https://plantvillage.psu.edu/topics/radish/infos",
-    "bolt_risk_above": 25,
-    "verify": true,
-    "bolt_source": null,
-    "bolt_note": "No authoritative source gives a bolting temperature. Texas A&M AgriLife says radishes prefer 40-70°F (4-21°C) (https://aggie-horticulture.tamu.edu/vegetable/files/2011/10/radish.pdf); gardening sites say they bolt above 80°F (27°C). 25 sits between those two, unsourced."
+    "optimal_note": "Shown for reference only, no alerts. The source doesn't say air or soil.",
+    "germination_max": 35,
+    "verify": false,
+    "germination_source": "J. F. Harrington (UC Davis), Soil temperature conditions for vegetable seed germination, Oregon State Extension: radish soil maximum 95°F (35°C), optimum range 45-90°F. https://extension.oregonstate.edu/catalog/soil-temperature-conditions-vegetable-seed-germination",
+    "after_germination_note": "No source gives a soil temperature limit for growing radish. Bolting comes from long days and hot air, which a soil probe can't measure, so temperature sends no alerts after germination. The old 25°C bolting limit had no source and is gone."
   },
   "stage_days": {
-    "germination": [0, 10],
-    "leaf_growth": [11, 15],
-    "bulbing": [16, 30],
+    "germination": [
+      0,
+      10
+    ],
+    "leaf_growth": [
+      11,
+      15
+    ],
+    "bulbing": [
+      16,
+      30
+    ],
     "source": "Germination: 'Seedlings will emerge within ten days' (UMN Extension, above). End of season: Cherry Belle matures in 24 days (Botanical Interests, https://botanicalinterests.com/product/Cherry-Belle-Radish-Seeds); radish harvest 20-35 days after planting (Texas A&M, above).",
     "verify": true,
     "note": "The day-15 split between leaf growth and bulbing has no source. It doesn't change anything today, because both stages use the same soil band."

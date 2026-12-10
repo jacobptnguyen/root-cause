@@ -6,8 +6,8 @@ nobody blocks it. Code: `checkAndAdvise()` in `apps_script/Code.gs`, every 6 hou
 | Agent | Sees | Can say |
 |---|---|---|
 | **soil** | soil %, 24h change, target band, hours since last watering | water now / hold / fine |
-| **temp** | temperature, 24h max, optimal range, bolt-risk temp | shade or cool / hold / fine |
-| **forecast** | today's rain and max temp, bolt-risk temp | rain coming, hold off / prepare for heat / fine |
+| **temp** | soil temperature, 24h max, germination max (sprouting stage only) | shade / hold / fine |
+| **forecast** | today's rain | rain coming, hold off / fine |
 
 ## Each run
 
@@ -15,7 +15,7 @@ nobody blocks it. Code: `checkAndAdvise()` in `apps_script/Code.gs`, every 6 hou
 
 1. Latest reading is over 90 min old: email "no sensor reading".
 2. A reading can't be real (e.g. -127°C): email "a sensor reading looks wrong".
-3. Soil is in band and temp is under the bolt-risk limit: log "OK".
+3. Soil is in band and, while seeds sprout, soil temperature is at or under the germination max: log "OK".
 4. An email went out in the last 5 hours: stop.
 5. `AI_PAUSED` is `true`: stop.
 

@@ -73,7 +73,7 @@ A foam box with a drain hole in each corner, filled 8 in deep.
 
 How the sensors and box sit outside, and where the seeds go. Each cable leaves the box through its own drilled hole. Silicone seals all 4 holes, the light sensor, and the soil sensor above its white line.
 
-![Side view of the planter with the soil sensor sealed above its white line, seeds 2 inches to the side, the sealed light sensor on a short stake, the temperature probe on a tall stake inside an upside-down white paper cup with holes near its closed end that let hot air out, the box on a board resting on bricks, and each cable entering the box through its own sealed hole](diagrams/planter-setup.svg)
+![Side view of the planter with the soil sensor sealed above its white line, seeds 2 inches to the side, the sealed light sensor on a short stake, the temperature probe pushed into the soil, the box on a board resting on bricks, and each cable entering the box through its own sealed hole](diagrams/planter-setup.svg)
 
 ## Outdoor setup
 
@@ -133,6 +133,20 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 <img src="photos/grow/day-2.jpg" alt="Both planters from above on day 2, with an upside-down white paper cup over the temperature probe" width="400">
 
 *Day 2, seen from above. I took off the taped plastic cup and put an upside-down white paper cup over the probe, with holes in the sides near the closed end. Air comes in the open bottom and leaves through the holes.*
+
+## Day 3
+
+<img src="photos/grow/day-3-report-email.jpg" alt="Daily report email on December 9 at 8:24 am: soil 75%, temperature now 6.5°C with a 24-hour high of 47.8°C, and the forecast for the next 3 days" width="400">
+
+*December 9, 8:24 am: the daily report. Its 47.8°C high came from the December 8 midday reading, before the paper cup went on.*
+
+<img src="photos/grow/day-3-shade-email.jpg" alt="Agent email on December 9 at 12:38 pm asking for shade at 31.7°C and 49,080 lux" width="400">
+
+*December 9, 12:38 pm: shade the plant, 31.7°C. The paper cup was on the probe. The forecast high was 21.5°C.*
+
+<img src="photos/grow/day-3-probe-in-soil.jpg" alt="Both planters from above on the evening of day 3, with the temperature probe pushed into the soil and no cup or stake" width="400">
+
+*Day 3, evening. I took off the cup and stake and pushed the temperature probe into the soil, so the sun can't heat it.*
 
 ## Mistakes caught during the build
 

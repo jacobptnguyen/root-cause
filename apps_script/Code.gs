@@ -11,7 +11,7 @@ const TARGETS = {
     leaf_growth: { min: 60, max: 90 },
     bulbing: { min: 60, max: 90 }
   },
-  temp_c: { optimal_min: 10, optimal_max: 18, bolt_risk_above: 25 },
+  temp_c: { optimal_min: 10, optimal_max: 18, germination_max: 35 },
   dli_mol_per_m2_day: { min: 12, max: 15 },
   lux_to_ppfd: 54,
   stage_days: { germination: [0, 10], leaf_growth: [11, 15], bulbing: [16, 30] }
@@ -114,8 +114,10 @@ function callClaude_(prompt, model = 'claude-haiku-4-5-20251001', maxTokens = 20
     muteHttpExceptions: true
   });
   const json = JSON.parse(resp.getContentText());
-  if (!(json.content && json.content[0])) Logger.log('Agent call failed: ' + resp.getContentText());
-  return json.content && json.content[0] ? json.content[0].text : '';
+  // Newer models put a thinking block before the text, so find the text block instead of taking the first.
+  const block = (json.content || []).find(b => b.type === 'text');
+  if (!block) Logger.log('Agent call failed: ' + resp.getContentText());
+  return block ? block.text : '';
 }
 
 const AGENT_RULES = 'Use only the facts given, never invent a reading or a target. Reply with JSON only.';
@@ -123,10 +125,10 @@ const AGENTS = {
   soil: 'You watch soil moisture for one outdoor radish plant. "act" = water now (or fix soil that is too wet), ' +
     '"hold" = acting now would be pointless or wrong, "fine" = soil is in band. ' +
     'If hours_since_watering is missing, no watering has been logged; that alone is not a reason to hold.',
-  temp: 'You watch on-site temperature for one outdoor radish plant. "act" = it needs shade or a cooler root zone ' +
-    '(bolting risk), "hold" = acting now would be pointless or wrong, "fine" = temperature is acceptable.',
+  temp: 'You watch soil temperature while one outdoor radish is sprouting. "act" = soil is above ' +
+    'germination_max, so shade the planter, "hold" = acting now would be pointless or wrong, "fine" = otherwise.',
   forecast: 'You watch the outside forecast for one outdoor radish plant. "hold" = rain makes watering pointless, ' +
-    '"act" = coming heat needs preparation, "fine" = nothing notable.'
+    '"fine" = nothing notable.'
 };
 const LEAD_FACT = { soil: 'soil_pct', temp: 'temp_c', forecast: 'rain_mm' }; // agent is skipped without it
 const VERDICTS = ['act', 'hold', 'fine'];
@@ -157,7 +159,7 @@ function hoursSinceWatering() {
   return last ? (Date.now() - last[0].getTime()) / 3600000 : null;
 }
 
-function agentFacts(recent, band, forecast) {
+function agentFacts(recent, band, forecast, stage) {
   const latest = recent[recent.length - 1];
   const temps = recent.map(r => r[3]).filter(t => typeof t === 'number');
   const hours = hoursSinceWatering();
@@ -167,15 +169,12 @@ function agentFacts(recent, band, forecast) {
       soil_change_24h: Math.round((latest[1] - recent[0][1]) * 10) / 10,
       hours_since_watering: hours === null ? null : Math.round(hours)
     },
-    temp: {
+    // Soil temperature only has a sourced limit while seeds sprout, so the temp agent sits out after that.
+    temp: stage === 'germination' ? {
       temp_c: latest[3], temp_max_24h: temps.length ? Math.max(...temps) : null,
-      bolt_risk_above: TARGETS.temp_c.bolt_risk_above,
-      optimal_min: TARGETS.temp_c.optimal_min, optimal_max: TARGETS.temp_c.optimal_max
-    },
-    forecast: forecast ? {
-      rain_mm: forecast.rain, forecast_max_c: forecast.maxTemp,
-      bolt_risk_above: TARGETS.temp_c.bolt_risk_above
-    } : {}
+      germination_max: TARGETS.temp_c.germination_max
+    } : {},
+    forecast: forecast ? { rain_mm: forecast.rain } : {}
   };
   const facts = {};
   for (const [name, f] of Object.entries(all)) {
@@ -203,11 +202,15 @@ function onCooldown() {
   return !!last && Date.now() - new Date(last[0]).getTime() < 5 * 3600 * 1000;
 }
 
+// HTML body so Gmail doesn't hard-wrap the plain text mid-sentence.
+function mailMe_(subject, body) {
+  const html = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')
+    .replace(/<br>( +)/g, (m, sp) => '<br>' + '&nbsp;'.repeat(sp.length));
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body, { htmlBody: html });
+}
+
 function sendPing_(message, footer) {
-  const body = footer ? message + '\n\n' + footer : message;
-  // HTML body so Gmail doesn't hard-wrap the plain text mid-sentence.
-  const html = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'root-cause: update', body, { htmlBody: html });
+  mailMe_('root-cause: update', footer ? message + '\n\n' + footer : message);
   AGENT_LOG_SHEET.appendRow([new Date(), true, message]);
 }
 
@@ -244,7 +247,7 @@ function checkAndAdvise(e) {
 
   const soilLow = soilPct < band.min;
   const soilHigh = soilPct > band.max;
-  const tooHot = tempC > TARGETS.temp_c.bolt_risk_above;
+  const tooHot = stage === 'germination' && tempC > TARGETS.temp_c.germination_max;
 
   if (!soilLow && !soilHigh && !tooHot) {
     AGENT_LOG_SHEET.appendRow([new Date(), false, 'OK — soil, temp in range.']);
@@ -262,7 +265,7 @@ function checkAndAdvise(e) {
   }
 
   const skip = msg => AGENT_LOG_SHEET.appendRow([new Date(), false, msg]);
-  const facts = agentFacts(rows.slice(-96), band, forecast);
+  const facts = agentFacts(rows.slice(-96), band, forecast, stage);
   const names = Object.keys(facts);
 
   const r1 = {};
@@ -325,6 +328,8 @@ function demo() {
   const f = agentFacts([[0, 50, 1, ''], [0, 54, 1, '']], { min: 60, max: 80 }, null);
   eq(Object.keys(f), ['soil']);                                 // no temp reading, no forecast: those agents drop out
   eq(f.soil.soil_change_24h, 4);
+  eq(Object.keys(agentFacts([[0, 80, 1, 30]], { min: 60, max: 90 }, null, 'germination')), ['soil', 'temp']);
+  eq(Object.keys(agentFacts([[0, 80, 1, 30]], { min: 60, max: 90 }, null, 'bulbing')), ['soil']);  // no temp limit after sprouting
   Logger.log('demo ok');
 }
 
@@ -354,7 +359,8 @@ function dailyReportText(rows, forecast, pings, stage) {
     `Readings in the last 24h: ${rows.length}`,
     '',
     `Soil moisture: ${fmtStats(soil, '%')}`,
-    `Temperature: ${fmtStats(temp, 'C')} (best ${t.optimal_min}-${t.optimal_max}C, bolting risk above ${t.bolt_risk_above}C)`,
+    `Soil temperature: ${fmtStats(temp, 'C')} (best ${t.optimal_min}-${t.optimal_max}C` +
+      (stage === 'germination' ? `, seeds stop sprouting above ${t.germination_max}C)` : ')'),
     `Light: ${luxVals.length ? `peak ${Math.round(Math.max(...luxVals))} lux, ` +
       `about ${round1(dli)} mol/m2 over the last 24h (target ${TARGETS.dli_mol_per_m2_day.min}-${TARGETS.dli_mol_per_m2_day.max})` : 'no readings'}`,
     '',
@@ -388,9 +394,8 @@ function sendDailyReport(e) {
   let forecast = null;
   try { forecast = getForecast_().daily; } catch (err) { /* report goes out without it */ }
   const numbers = dailyReportText(rows, forecast, pings, currentStage());
-  const summary = callClaude_(REPORT_PROMPT + numbers, REPORT_MODEL, 400);
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'root-cause daily report',
-    (summary ? summary + '\n\n--- the numbers ---\n' : '') + numbers);
+  const summary = callClaude_(REPORT_PROMPT + numbers, REPORT_MODEL, 4000); // room for thinking before the text
+  mailMe_('root-cause daily report', (summary ? summary + '\n\n--- the numbers ---\n' : '') + numbers);
 }
 
 // Run by hand from the Apps Script editor. Safe to rerun: it clears the old triggers first.

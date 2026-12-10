@@ -134,7 +134,7 @@
 
     var SENSORS = {
       soil: { title: 'Soil moisture', key: 'soil_pct', show: function (v) { return Math.round(v) + '%'; } },
-      temp: { title: 'Temperature', key: 'temp_c', show: function (v) { return v.toFixed(1) + '°C'; } },
+      temp: { title: 'Soil temperature', key: 'temp_c', show: function (v) { return v.toFixed(1) + '°C'; } },
       light: { title: 'Light', key: 'lux', show: function (v) { return Math.round(v).toLocaleString() + ' lux'; } }
     };
 
@@ -276,9 +276,11 @@
       sensorCard('soil', pill(soilState[0], soilState[1]), big(soil == null ? null : String(Math.round(soil)), '%'),
         band ? 'Target ' + band.min + '-' + band.max + '% for this stage' : 'Target is set at planting', hist);
 
-      var tempState = temp == null || !t ? ['No reading', 'idle'] : temp > t.bolt_risk_above ? ['Too hot', 'warn'] : ['OK', 'ok'];
+      var sprouting = data.stage === 'germination';
+      var tempState = temp == null || !t ? ['No reading', 'idle'] : sprouting && temp > t.germination_max ? ['Too hot', 'warn'] : ['OK', 'ok'];
       sensorCard('temp', pill(tempState[0], tempState[1]), big(temp == null ? null : temp.toFixed(1), '°C'),
-        t ? 'Best ' + t.optimal_min + '-' + t.optimal_max + '°C. Above ' + t.bolt_risk_above + '°C it can flower early and ruin the root.' : '', hist);
+        t ? 'Measured in the soil. Best ' + t.optimal_min + '-' + t.optimal_max + '°C.' +
+          (sprouting ? ' Seeds stop sprouting above ' + t.germination_max + '°C.' : '') : '', hist);
 
       sensorCard('light', '', big(lux == null ? null : Math.round(lux).toLocaleString(), 'lux', 'stack'), 'Full sun is around 100,000 lux.', hist);
 
