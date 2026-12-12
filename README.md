@@ -148,6 +148,26 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 3, evening. I took off the cup and stake and pushed the temperature probe into the soil, so the sun can't heat it.*
 
+## Day 4
+
+<img src="photos/grow/day-4-report-email.jpg" alt="Daily report email on December 10: soil 74%, soil temperature now 9.6°C with a 24-hour high of 41.8°C, forecast unavailable" width="400">
+
+*December 10: the daily report. Its 41.8°C high came from December 9, before the probe went into the soil. The forecast didn't load.*
+
+<img src="photos/grow/day-4.jpg" alt="Both planters from above on the evening of day 4, with the temperature probe in the soil" width="400">
+
+*Day 4, evening, seen from above.*
+
+## Day 5
+
+<img src="photos/grow/day-5-report-email.jpg" alt="Daily report email on December 11 at 8:29 am: soil 74%, soil temperature 9.6 to 19.3°C, light 12.7 mol/m² a day, no agent emails" width="400">
+
+*December 11, 8:29 am: the daily report. The first full day with the probe in the soil: the soil stayed between 9.6°C and 19.3°C, and no agent emails went out. The forecast didn't load again.*
+
+<img src="photos/grow/day-5.jpg" alt="Both planters from above on day 5, with no sprouts visible yet" width="400">
+
+*Day 5, seen from above. No sprouts visible yet.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |

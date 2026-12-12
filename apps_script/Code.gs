@@ -95,7 +95,9 @@ function getForecast_() {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&daily=precipitation_sum,temperature_2m_max&forecast_days=3&timezone=auto`;
   const resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-  return JSON.parse(resp.getContentText());
+  const json = JSON.parse(resp.getContentText());
+  if (!json.daily) throw new Error(`Forecast failed (HTTP ${resp.getResponseCode()}): ${resp.getContentText()}`);
+  return json;
 }
 
 function callClaude_(prompt, model = 'claude-haiku-4-5-20251001', maxTokens = 200) {
@@ -202,10 +204,10 @@ function onCooldown() {
   return !!last && Date.now() - new Date(last[0]).getTime() < 5 * 3600 * 1000;
 }
 
-// HTML body so Gmail doesn't hard-wrap the plain text mid-sentence.
+// HTML body so Gmail doesn't hard-wrap the plain text mid-sentence. The report model writes **bold**.
 function mailMe_(subject, body) {
-  const html = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')
-    .replace(/<br>( +)/g, (m, sp) => '<br>' + '&nbsp;'.repeat(sp.length));
+  const html = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\n/g, '<br>').replace(/<br>( +)/g, (m, sp) => '<br>' + '&nbsp;'.repeat(sp.length));
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, body, { htmlBody: html });
 }
 
@@ -261,7 +263,7 @@ function checkAndAdvise(e) {
     const f = getForecast_();
     forecast = { rain: f.daily.precipitation_sum[0], maxTemp: f.daily.temperature_2m_max[0] };
   } catch (err) {
-    // keep going without the forecast agent rather than fail the whole check
+    console.warn(err.message); // keep going without the forecast agent rather than fail the whole check
   }
 
   const skip = msg => AGENT_LOG_SHEET.appendRow([new Date(), false, msg]);
@@ -392,7 +394,7 @@ function sendDailyReport(e) {
   const pings = AGENT_LOG_SHEET.getDataRange().getValues()
     .filter(r => r[0] instanceof Date && r[0].getTime() >= since && r[1] === true).map(r => r[2]);
   let forecast = null;
-  try { forecast = getForecast_().daily; } catch (err) { /* report goes out without it */ }
+  try { forecast = getForecast_().daily; } catch (err) { console.warn(err.message); } // report goes out without it
   const numbers = dailyReportText(rows, forecast, pings, currentStage());
   const summary = callClaude_(REPORT_PROMPT + numbers, REPORT_MODEL, 4000); // room for thinking before the text
   mailMe_('root-cause daily report', (summary ? summary + '\n\n--- the numbers ---\n' : '') + numbers);
