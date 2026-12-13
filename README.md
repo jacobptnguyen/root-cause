@@ -168,6 +168,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 5, seen from above. No sprouts visible yet.*
 
+## Day 6
+
+<img src="photos/grow/day-6-report-email.jpg" alt="Daily report email on December 12: soil 77% with a low of 70%, soil temperature 7.7 to 20.4°C, light 12.4 mol/m² a day, no agent emails" width="400">
+
+*December 12: the daily report. The soil dipped to 70%, the bottom of the germination target, and the soil temperature fell to 7.7°C. No agent emails went out. The forecast didn't load again.*
+
+<img src="photos/grow/day-6.jpg" alt="Both planters from above on day 6, with no sprouts visible yet" width="400">
+
+*Day 6, seen from above. No sprouts visible yet.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
