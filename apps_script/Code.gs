@@ -89,15 +89,38 @@ function currentStage() {
   return 'bulbing'; // past day 30, keep using the last band
 }
 
+// US National Weather Service: no key, and no daily cap shared with every other Apps Script user.
 function getForecast_() {
-  const lat = PROPS.getProperty('LAT');
-  const lon = PROPS.getProperty('LON');
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-    `&daily=precipitation_sum,temperature_2m_max&forecast_days=3&timezone=auto`;
-  const resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-  const json = JSON.parse(resp.getContentText());
-  if (!json.daily) throw new Error(`Forecast failed (HTTP ${resp.getResponseCode()}): ${resp.getContentText()}`);
-  return json;
+  const fetchJson = url => {
+    const resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { Accept: 'application/geo+json' } });
+    if (resp.getResponseCode() !== 200) throw new Error(`Forecast failed (HTTP ${resp.getResponseCode()}): ${resp.getContentText()}`);
+    return JSON.parse(resp.getContentText()).properties;
+  };
+  const lat = Number(PROPS.getProperty('LAT')).toFixed(4);
+  const lon = Number(PROPS.getProperty('LON')).toFixed(4);
+  const grid = fetchJson(fetchJson(`https://api.weather.gov/points/${lat},${lon}`).forecastGridData);
+  const tz = Session.getScriptTimeZone();
+  return { daily: nwsDaily(grid, t => Utilities.formatDate(new Date(t), tz, 'yyyy-MM-dd')) };
+}
+
+// Grid periods -> the next 3 local days of rain (mm) and high (C). A period counts on the day it starts.
+function nwsDaily(grid, dayOf) {
+  const sum = {}, max = {};
+  grid.quantitativePrecipitation.values.forEach(v => {
+    const d = dayOf(v.validTime.split('/')[0]);
+    sum[d] = (sum[d] || 0) + (v.value || 0);
+  });
+  grid.maxTemperature.values.forEach(v => {
+    const d = dayOf(v.validTime.split('/')[0]);
+    if (typeof v.value === 'number') max[d] = Math.max(max[d] ?? -Infinity, v.value);
+  });
+  const time = Object.keys(sum).sort().slice(0, 3);
+  if (!time.length) throw new Error('Forecast failed: no rain periods in the grid data');
+  return {
+    time,
+    precipitation_sum: time.map(d => Math.round(sum[d] * 10) / 10),
+    temperature_2m_max: time.map(d => d in max ? Math.round(max[d] * 10) / 10 : null)  // today's high drops out by evening
+  };
 }
 
 function callClaude_(prompt, model = 'claude-haiku-4-5-20251001', maxTokens = 200) {
@@ -332,6 +355,12 @@ function demo() {
   eq(f.soil.soil_change_24h, 4);
   eq(Object.keys(agentFacts([[0, 80, 1, 30]], { min: 60, max: 90 }, null, 'germination')), ['soil', 'temp']);
   eq(Object.keys(agentFacts([[0, 80, 1, 30]], { min: 60, max: 90 }, null, 'bulbing')), ['soil']);  // no temp limit after sprouting
+  eq(nwsDaily({
+    quantitativePrecipitation: { values: [
+      { validTime: '2026-12-13T15:00:00+00:00/PT3H', value: 1.25 }, { validTime: '2026-12-13T18:00:00+00:00/PT6H', value: null },
+      { validTime: '2026-12-13T21:00:00+00:00/PT6H', value: 2 }, { validTime: '2026-12-14T03:00:00+00:00/PT6H', value: 0 }] },
+    maxTemperature: { values: [{ validTime: '2026-12-13T15:00:00+00:00/PT13H', value: 19.44 }] }
+  }, t => t.slice(0, 10)), { time: ['2026-12-13', '2026-12-14'], precipitation_sum: [3.3, 0], temperature_2m_max: [19.4, null] });
   Logger.log('demo ok');
 }
 
@@ -370,7 +399,8 @@ function dailyReportText(rows, forecast, pings, stage) {
   ];
   if (forecast) {
     forecast.time.forEach((day, i) => {
-      lines.push(`  ${day}: ${forecast.precipitation_sum[i]} mm rain, ${forecast.temperature_2m_max[i]}C high`);
+      const high = forecast.temperature_2m_max[i];
+      lines.push(`  ${day}: ${forecast.precipitation_sum[i]} mm rain` + (high === null ? '' : `, ${high}C high`));
     });
   } else {
     lines.push('  unavailable');

@@ -202,7 +202,8 @@ The thresholds in `targets.json` come from these sources:
 
 ### Data and services
 
-- Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Weather forecasts from the [US National Weather Service API](https://www.weather.gov/documentation/services-web-api), from December 13.
+- Weather data before December 13 by [Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Claude API](https://www.anthropic.com/api) by Anthropic runs the agents and writes the daily report.
 - [Google Apps Script](https://developers.google.com/apps-script) and Google Sheets store the readings and serve the dashboard.
 - [Geist and Geist Mono](https://fonts.google.com/specimen/Geist) fonts, licensed under the SIL Open Font License.
