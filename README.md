@@ -178,6 +178,30 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 6, seen from above. No sprouts visible yet.*
 
+## Day 7
+
+<img src="photos/grow/day-7-report-email.jpg" alt="Daily report email on December 13: soil 75% with a low of 70%, soil temperature 6 to 17.9°C, light 12.7 mol/m² a day, no agent emails" width="400">
+
+*December 13: the daily report. The soil stayed between 70% and 77%, inside the germination target, and the soil temperature fell to 6°C overnight. No agent emails went out. The forecast didn't load.*
+
+<img src="photos/grow/day-7.jpg" alt="Both planters from above on the evening of day 7, with the first small sprouts in the sensor planter" width="400">
+
+*Day 7, evening, seen from above. The first small sprouts are showing in the sensor planter.*
+
+## Day 8
+
+<img src="photos/grow/day-8-report-email.jpg" alt="Daily report email on December 14 at 8:13 am: soil 75% with a low of 69%, soil temperature 6 to 17.3°C, light 12.3 mol/m² a day, no rain forecast" width="400">
+
+*December 14, 8:13 am: the daily report. The soil dipped to 69%, just under the germination target. The forecast loaded for the first time since the switch to the National Weather Service, with no rain for the next 3 days. Its first day was December 13, not December 14, because the weather data still held periods that had already started. I fixed it the same day so the forecast starts today.*
+
+<img src="photos/grow/day-8-water-email.jpg" alt="Agent email on December 14 at 12:38 pm saying to water now because soil moisture is 69%, below the target band" width="400">
+
+*December 14, 12:38 pm: the first watering email. The soil was at 69%, under the 70% bottom of the germination target. That evening I watered the planter with about half of the green watering can, without measuring.*
+
+<img src="photos/grow/day-8.jpg" alt="Both planters from above on the evening of day 8, with more small sprouts in the sensor planter" width="400">
+
+*Day 8, evening, seen from above. More sprouts are up in the sensor planter.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |

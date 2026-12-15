@@ -100,11 +100,12 @@ function getForecast_() {
   const lon = Number(PROPS.getProperty('LON')).toFixed(4);
   const grid = fetchJson(fetchJson(`https://api.weather.gov/points/${lat},${lon}`).forecastGridData);
   const tz = Session.getScriptTimeZone();
-  return { daily: nwsDaily(grid, t => Utilities.formatDate(new Date(t), tz, 'yyyy-MM-dd')) };
+  const dayOf = t => Utilities.formatDate(new Date(t), tz, 'yyyy-MM-dd');
+  return { daily: nwsDaily(grid, dayOf, dayOf(Date.now())) };
 }
 
 // Grid periods -> the next 3 local days of rain (mm) and high (C). A period counts on the day it starts.
-function nwsDaily(grid, dayOf) {
+function nwsDaily(grid, dayOf, today) {
   const sum = {}, max = {};
   grid.quantitativePrecipitation.values.forEach(v => {
     const d = dayOf(v.validTime.split('/')[0]);
@@ -114,7 +115,7 @@ function nwsDaily(grid, dayOf) {
     const d = dayOf(v.validTime.split('/')[0]);
     if (typeof v.value === 'number') max[d] = Math.max(max[d] ?? -Infinity, v.value);
   });
-  const time = Object.keys(sum).sort().slice(0, 3);
+  const time = Object.keys(sum).filter(d => d >= today).sort().slice(0, 3);
   if (!time.length) throw new Error('Forecast failed: no rain periods in the grid data');
   return {
     time,
@@ -360,7 +361,11 @@ function demo() {
       { validTime: '2026-12-13T15:00:00+00:00/PT3H', value: 1.25 }, { validTime: '2026-12-13T18:00:00+00:00/PT6H', value: null },
       { validTime: '2026-12-13T21:00:00+00:00/PT6H', value: 2 }, { validTime: '2026-12-14T03:00:00+00:00/PT6H', value: 0 }] },
     maxTemperature: { values: [{ validTime: '2026-12-13T15:00:00+00:00/PT13H', value: 19.44 }] }
-  }, t => t.slice(0, 10)), { time: ['2026-12-13', '2026-12-14'], precipitation_sum: [3.3, 0], temperature_2m_max: [19.4, null] });
+  }, t => t.slice(0, 10), '2026-12-13'), { time: ['2026-12-13', '2026-12-14'], precipitation_sum: [3.3, 0], temperature_2m_max: [19.4, null] });
+  eq(nwsDaily({
+    quantitativePrecipitation: { values: [{ validTime: '2026-12-13T15:00:00+00:00/PT6H', value: 4 }, { validTime: '2026-12-14T15:00:00+00:00/PT6H', value: 0 }] },
+    maxTemperature: { values: [{ validTime: '2026-12-13T15:00:00+00:00/PT13H', value: 16.1 }] }
+  }, t => t.slice(0, 10), '2026-12-14'), { time: ['2026-12-14'], precipitation_sum: [0], temperature_2m_max: [null] });
   Logger.log('demo ok');
 }
 
