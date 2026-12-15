@@ -148,13 +148,18 @@ function callClaude_(prompt, model = 'claude-haiku-4-5-20251001', maxTokens = 20
 
 const AGENT_RULES = 'Use only the facts given, never invent a reading or a target. Reply with JSON only.';
 const AGENTS = {
-  soil: 'You watch soil moisture for one outdoor radish plant. "act" = water now (or fix soil that is too wet), ' +
+  soil: 'You watch soil moisture for one outdoor radish plant. ' +
     '"hold" = acting now would be pointless or wrong, "fine" = soil is in band. ' +
     'If hours_since_watering is missing, no watering has been logged; that alone is not a reason to hold.',
   temp: 'You watch soil temperature while one outdoor radish is sprouting. "act" = soil is above ' +
     'germination_max, so shade the planter, "hold" = acting now would be pointless or wrong, "fine" = otherwise.',
   forecast: 'You watch the outside forecast for one outdoor radish plant. "hold" = rain makes watering pointless, ' +
     '"fine" = nothing notable.'
+};
+const SOIL_STATES = {
+  dry: { brief: 'The soil is below band_min, so it is too dry. "act" = water now.', action: 'The soil is too dry. Water now.' },
+  wet: { brief: 'The soil is above band_max, so it is too wet. "act" = do not water, let the soil dry.', action: 'The soil is too wet. Do not water until it dries back into the target range.' },
+  in_band: { brief: 'The soil is in band, so answer "fine".', action: null }
 };
 const LEAD_FACT = { soil: 'soil_pct', temp: 'temp_c', forecast: 'rain_mm' }; // agent is skipped without it
 const VERDICTS = ['act', 'hold', 'fine'];
@@ -172,6 +177,18 @@ function badCites(cites, facts) {
   return entries
     .filter(([k, v]) => !(k in facts) || !(Math.abs(v - facts[k]) <= 0.5))
     .map(([k]) => k);
+}
+
+function soilState(facts) {
+  if (facts.soil_pct < facts.band_min) return SOIL_STATES.dry;
+  if (facts.soil_pct > facts.band_max) return SOIL_STATES.wet;
+  return SOIL_STATES.in_band;
+}
+
+function soilAnswerFromReading(answer, facts) {
+  if (!answer || answer.verdict !== 'act') return answer;
+  const { action } = soilState(facts);
+  return action ? { ...answer, action } : { ...answer, verdict: 'fine' };
 }
 
 function ask_(name, facts, tail) {
@@ -296,7 +313,9 @@ function checkAndAdvise(e) {
 
   const r1 = {};
   names.forEach(n => {
-    const v = ask_(n, facts[n], ROUND1_TAIL);
+    const isSoil = n === 'soil';
+    const answer = ask_(n, facts[n], isSoil ? `${soilState(facts[n]).brief}\n${ROUND1_TAIL}` : ROUND1_TAIL);
+    const v = isSoil ? soilAnswerFromReading(answer, facts[n]) : answer;
     if (v && VERDICTS.includes(v.verdict)) r1[n] = v;
   });
   const summary = names.map(n => `${n}: ${r1[n] ? r1[n].verdict : 'no answer'}`).join(', ');
@@ -351,6 +370,14 @@ function demo() {
   eq(badCites({ rain_mm: 5 }, facts), ['rain_mm']);             // unknown fact
   eq(badCites({ soil_pct: 'x' }, facts), ['soil_pct']);         // non-number
   eq(badCites({}, facts), ['(no cites)']);                      // ungrounded
+  const wrongWay = { verdict: 'act', action: 'Water now to bring soil moisture back into the target range.' };
+  const soilAt = soil_pct => soilAnswerFromReading(wrongWay, { soil_pct, band_min: 70, band_max: 90 });
+  eq(soilAt(93).action, SOIL_STATES.wet.action);
+  eq(soilAt(90.1).action, SOIL_STATES.wet.action);
+  eq(soilAt(69.9).action, SOIL_STATES.dry.action);
+  eq([soilAt(70).verdict, soilAt(90).verdict], ['fine', 'fine']);
+  eq(soilAnswerFromReading({ verdict: 'hold', action: 'Wait.' }, { soil_pct: 69, band_min: 70, band_max: 90 }), { verdict: 'hold', action: 'Wait.' });
+  eq(soilAnswerFromReading(null, {}), null);
   const f = agentFacts([[0, 50, 1, ''], [0, 54, 1, '']], { min: 60, max: 80 }, null);
   eq(Object.keys(f), ['soil']);                                 // no temp reading, no forecast: those agents drop out
   eq(f.soil.soil_change_24h, 4);

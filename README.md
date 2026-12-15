@@ -206,6 +206,24 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 8, evening, seen from above. More sprouts are up in the sensor planter.*
 
+## Day 9
+
+<img src="photos/grow/day-9-water-email.jpg" alt="Agent email on December 15 at 12:39 am saying to water now, with the soil at 93%" width="400">
+
+*December 15, 12:39 am: water now. A wrong call. The soil was at 93%, over the 90% top of the germination target, so it needed to dry, not more water. The soil agent used one answer for both "water now" and "too wet", and nothing checked that its advice fit the reading. I fixed it the same day: the agent still decides whether to act, but the code now writes the "water" or "do not water" sentence from the soil reading.*
+
+<img src="photos/grow/day-9-too-wet-email.jpg" alt="Agent email on December 15 at 6:38 am saying the soil is too wet at 92% and to let it dry before watering again" width="400">
+
+*December 15, 6:38 am: too wet, let it dry. The soil was at 92%, and this time the advice matched the reading.*
+
+<img src="photos/grow/day-9-report-email.jpg" alt="Daily report email on December 15: soil 92% with a low of 67%, soil temperature 6.8 to 17.7°C, light 13.5 mol/m² a day, no rain forecast, do not water" width="400">
+
+*December 15: the daily report. It said not to water and pointed out that the agent emails contradicted each other. The forecast started on the right day, with no rain for the next 3 days.*
+
+<img src="photos/grow/day-9.jpg" alt="Both planters from above in daylight on day 9, with a cluster of sprouts in the sensor planter and a few in the other" width="400">
+
+*Day 9, seen from above. More sprouts are up in the sensor planter, and a few are showing in my mom's.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |

@@ -5,7 +5,7 @@ nobody blocks it. Code: `checkAndAdvise()` in `apps_script/Code.gs`, every 6 hou
 
 | Agent | Sees | Can say |
 |---|---|---|
-| **soil** | soil %, 24h change, target band, hours since last watering | water now / hold / fine |
+| **soil** | soil %, 24h change, target band, hours since last watering | water now / let it dry / hold / fine |
 | **temp** | soil temperature, 24h max, germination max (sprouting stage only) | shade / hold / fine |
 | **forecast** | today's rain | rain coming, hold off / fine |
 
@@ -22,6 +22,9 @@ nobody blocks it. Code: `checkAndAdvise()` in `apps_script/Code.gs`, every 6 hou
 The two failure emails are also skipped during the 5-hour cooldown.
 
 **Round 1.** Each agent gets only its own facts and returns `{verdict: act|hold|fine, action, cites}`.
+The code compares the soil reading with the target band and tells the soil agent whether the soil is
+too dry or too wet. The soil agent decides whether to act. If it says `act`, the code writes the
+sentence from the reading, so the email can't say "water now" when the soil is too wet.
 
 **Checks in code.** Any of these logs the reason and stops:
 
@@ -33,7 +36,7 @@ The two failure emails are also skipped during the 5-hour cooldown.
 **Round 2.** The forecast agent reviews the other agents' `act` recommendations. It may object only
 when one of its own facts directly contradicts them. Soil and temp don't vote.
 
-**Email.** The first `act` agent's sentence (soil, then temp, then forecast) goes out with the current
+**Email.** The first `act` sentence (soil, then temp, then forecast) goes out with the current
 readings. If the forecast agent objected, the email says "No action needed right now" and gives its
 reason instead. Any email starts the cooldown.
 
