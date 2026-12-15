@@ -198,6 +198,10 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *December 14, 12:38 pm: the first watering email. The soil was at 69%, under the 70% bottom of the germination target. That evening I watered the planter with about half of the green watering can, without measuring.*
 
+<img src="photos/grow/day-8-too-wet-email.jpg" alt="Agent email on December 14 at 6:38 pm saying the soil is too wet at 92%, above the target band" width="400">
+
+*December 14, 6:38 pm: too wet, let it drain. After the watering, the soil was at 92%, just over the 90% top of the germination target.*
+
 <img src="photos/grow/day-8.jpg" alt="Both planters from above on the evening of day 8, with more small sprouts in the sensor planter" width="400">
 
 *Day 8, evening, seen from above. More sprouts are up in the sensor planter.*
