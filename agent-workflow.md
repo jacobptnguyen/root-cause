@@ -16,10 +16,16 @@ nobody blocks it. Code: `checkAndAdvise()` in `apps_script/Code.gs`, every 6 hou
 1. Latest reading is over 90 min old: email "no sensor reading".
 2. A reading can't be real (e.g. -127°C): email "a sensor reading looks wrong".
 3. Soil is in band and, while seeds sprout, soil temperature is at or under the germination max: log "OK".
-4. An email went out in the last 5 hours: stop.
-5. `AI_PAUSED` is `true`: stop.
+4. Soil is too wet, a "too wet" email already went out, and the soil hasn't dried to the middle of its
+   band since: log it and stop. So each soaking sends one email, not one every 6 hours. If the soil is
+   also too hot, the run continues without the soil agent.
+5. An email went out in the last 5 hours: stop.
+6. `AI_PAUSED` is `true`: stop.
 
 The two failure emails are also skipped during the 5-hour cooldown.
+
+**Who runs.** The forecast agent joins only when the soil is too dry, because rain only matters when the
+question is whether to water.
 
 **Round 1.** Each agent gets only its own facts and returns `{verdict: act|hold|fine, action, cites}`.
 The code compares the soil reading with the target band and tells the soil agent whether the soil is
@@ -62,4 +68,5 @@ and the two failure emails keep running.
 - All three agents are the same model and lean toward agreeing. The number check in code is what
   makes agreement mean something.
 
+Run `npm run check` to replay real readings through the agents and drive the dashboard in a browser.
 Run `demo()` in the Apps Script editor to test the parsing and citation logic without API calls.

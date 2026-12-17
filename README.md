@@ -224,6 +224,22 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 9, seen from above. More sprouts are up in the sensor planter, and a few are showing in my mom's.*
 
+## Day 10
+
+<img src="photos/grow/day-10-too-wet-email-1.jpg" alt="Agent email on December 16 at 12:38 am saying the soil is too wet at 92% and not to water" width="400">
+
+<img src="photos/grow/day-10-too-wet-email-2.jpg" alt="Agent email on December 16 at 6:38 am with the same too-wet message, soil at 92%" width="400">
+
+*December 16, 12:38 am and 6:38 am: too wet, twice, both at 92%. The soil had read between 85% and 93% since the December 14 watering, when I took the sensor out to water and put it back. Nothing stopped the same email from repeating every time a reading landed over 90%. I fixed it the same day: a too-wet email now goes out once per soaking.*
+
+<img src="photos/grow/day-10-report-email.jpg" alt="Daily report email on December 16: soil 93% with a low of 85%, soil temperature 9 to 15.9°C, light 11.9 mol/m² a day, no rain forecast, do not water" width="400">
+
+*December 16: the daily report. The light was 11.9 mol/m² a day, just under the 12 to 15 target, and no rain is forecast for the next 3 days.*
+
+<img src="photos/grow/day-10.jpg" alt="Both planters from above on the evening of day 10, with more sprouts in the sensor planter and a few in the other" width="400">
+
+*Day 10, evening, seen from above. More sprouts are up in the sensor planter than in my mom's.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |

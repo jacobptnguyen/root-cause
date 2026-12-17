@@ -158,7 +158,7 @@ const AGENTS = {
 };
 const SOIL_STATES = {
   dry: { brief: 'The soil is below band_min, so it is too dry. "act" = water now.', action: 'The soil is too dry. Water now.' },
-  wet: { brief: 'The soil is above band_max, so it is too wet. "act" = do not water, let the soil dry.', action: 'The soil is too wet. Do not water until it dries back into the target range.' },
+  wet: { brief: 'The soil is above band_max, so it is too wet. "act" = do not water, let the soil dry.', action: 'The soil is too wet. Do not water. You will get an email when it needs water.' },
   in_band: { brief: 'The soil is in band, so answer "fine".', action: null }
 };
 const LEAD_FACT = { soil: 'soil_pct', temp: 'temp_c', forecast: 'rain_mm' }; // agent is skipped without it
@@ -189,6 +189,13 @@ function soilAnswerFromReading(answer, facts) {
   if (!answer || answer.verdict !== 'act') return answer;
   const { action } = soilState(facts);
   return action ? { ...answer, action } : { ...answer, verdict: 'fine' };
+}
+
+function alreadyToldTooWet(agentRows, readings, band) {
+  const told = agentRows.filter(r => r[1] === true && r[2] === SOIL_STATES.wet.action).pop();
+  if (!told) return false;
+  const driedOut = (band.min + band.max) / 2;
+  return !readings.some(r => r[0] > told[0] && r[1] <= driedOut);
 }
 
 function ask_(name, facts, tail) {
@@ -290,25 +297,33 @@ function checkAndAdvise(e) {
 
   const soilLow = soilPct < band.min;
   const soilHigh = soilPct > band.max;
+  const toldTooWet = soilHigh && alreadyToldTooWet(AGENT_LOG_SHEET.getDataRange().getValues(), rows, band);
   const tooHot = stage === 'germination' && tempC > TARGETS.temp_c.germination_max;
 
   if (!soilLow && !soilHigh && !tooHot) {
     AGENT_LOG_SHEET.appendRow([new Date(), false, 'OK — soil, temp in range.']);
     return;
   }
+  if (toldTooWet && !tooHot) {
+    AGENT_LOG_SHEET.appendRow([new Date(), false, 'Soil is still too wet. Already emailed, so no repeat.']);
+    return;
+  }
   if (onCooldown()) return;
   if (isPaused()) return;
 
   let forecast = null;
-  try {
-    const f = getForecast_();
-    forecast = { rain: f.daily.precipitation_sum[0], maxTemp: f.daily.temperature_2m_max[0] };
-  } catch (err) {
-    console.warn(err.message); // keep going without the forecast agent rather than fail the whole check
+  if (soilLow) {
+    try {
+      const f = getForecast_();
+      forecast = { rain: f.daily.precipitation_sum[0], maxTemp: f.daily.temperature_2m_max[0] };
+    } catch (err) {
+      console.warn(err.message); // keep going without the forecast agent rather than fail the whole check
+    }
   }
 
   const skip = msg => AGENT_LOG_SHEET.appendRow([new Date(), false, msg]);
   const facts = agentFacts(rows.slice(-96), band, forecast, stage);
+  if (toldTooWet) delete facts.soil;
   const names = Object.keys(facts);
 
   const r1 = {};
@@ -378,6 +393,12 @@ function demo() {
   eq([soilAt(70).verdict, soilAt(90).verdict], ['fine', 'fine']);
   eq(soilAnswerFromReading({ verdict: 'hold', action: 'Wait.' }, { soil_pct: 69, band_min: 70, band_max: 90 }), { verdict: 'hold', action: 'Wait.' });
   eq(soilAnswerFromReading(null, {}), null);
+  const wetBand = { min: 70, max: 95 };
+  const wetEmail = [[new Date(1000), true, SOIL_STATES.wet.action]];
+  eq(alreadyToldTooWet([], [[new Date(2000), 97]], wetBand), false);
+  eq(alreadyToldTooWet(wetEmail, [[new Date(2000), 94], [new Date(3000), 97]], wetBand), true);
+  eq(alreadyToldTooWet(wetEmail, [[new Date(500), 70], [new Date(3000), 97]], wetBand), true);
+  eq(alreadyToldTooWet(wetEmail, [[new Date(2000), 80], [new Date(3000), 97]], wetBand), false);
   const f = agentFacts([[0, 50, 1, ''], [0, 54, 1, '']], { min: 60, max: 80 }, null);
   eq(Object.keys(f), ['soil']);                                 // no temp reading, no forecast: those agents drop out
   eq(f.soil.soil_change_24h, 4);
@@ -446,6 +467,7 @@ const REPORT_MODEL = 'claude-sonnet-5-5';
 const REPORT_PROMPT = 'You write the daily report for one outdoor radish plant. The grower is not a gardener. ' +
   'In under 120 words of plain English, say how soil, temperature and light are doing against the targets, ' +
   'what the next 3 days of weather mean for the plant, and whether anything needs doing (if nothing, say so). ' +
+  'Water only when soil moisture is below the bottom of its target. Anywhere inside the target means do not water yet. ' +
   'Use only the numbers below, never invent a reading or a target, and say so if data is missing.\n\n';
 
 function sendDailyReport(e) {

@@ -1,0 +1,11 @@
+{
+  "name": "root-cause-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node checks/agents.js && node checks/dashboard.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

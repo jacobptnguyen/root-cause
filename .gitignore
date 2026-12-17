@@ -5,3 +5,6 @@ esp32/sensor_logger/secrets.h
 apps_script/.clasp.json
 
 .DS_Store
+
+node_modules/
+checks/output/
