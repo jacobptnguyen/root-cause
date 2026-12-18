@@ -240,6 +240,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 10, evening, seen from above. More sprouts are up in the sensor planter than in my mom's.*
 
+## Day 11
+
+<img src="photos/grow/day-11-report-email.jpg" alt="Daily report email on December 17: soil 86% with a range of 80 to 92%, soil temperature 8.9 to 16.5°C, light 12.1 mol/m² a day, no rain forecast, no agent emails in the last 24 hours" width="400">
+
+*December 17: the daily report. The soil sat between 80% and 92%, inside the 60 to 90% target for most of the day, so no watering. No agent emails went out in the last 24 hours, so the too-wet email no longer repeats.*
+
+<img src="photos/grow/day-11.jpg" alt="Both planters from above on the evening of day 11, with sprouts spread across the sensor planter and more showing in the other" width="400">
+
+*Day 11, evening, seen from above. More sprouts are showing in my mom's planter, and the sensor planter still has more.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
