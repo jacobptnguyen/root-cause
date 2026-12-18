@@ -250,6 +250,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 11, evening, seen from above. More sprouts are showing in my mom's planter, and the sensor planter still has more.*
 
+## Day 12
+
+<img src="photos/grow/day-12-report-email.jpg" alt="Daily report email on December 18: soil 85% with a range of 78 to 86%, soil temperature 8.6 to 15.8°C, light 12.4 mol/m² a day, 5.3 mm of rain forecast for December 20, no agent emails in the last 24 hours" width="400">
+
+*December 18: the daily report. The soil stayed between 78% and 86%, inside the 60 to 90% target all day, so no watering. Rain is forecast for December 20 after two dry, warm days. No agent emails went out.*
+
+<img src="photos/grow/day-12.jpg" alt="Both planters from above in the afternoon sun on day 12, with seedlings spread across both and larger leaves in the sensor planter" width="400">
+
+*Day 12, afternoon, seen from above. The seedlings in both planters are bigger, and the sensor planter's are still ahead.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
