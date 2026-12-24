@@ -82,5 +82,9 @@ test('the daily report carries the numbers and the watering rule', () => {
   const app = replay(appsScript({ start: START }), realReadings);
   app.report();
   assert.match(app.emails.at(-1).body, /Soil moisture: now \d+%, low 85%, high 93%/);
+  const today = new Date(app.clock.now).toISOString().slice(0, 10);
+  for (const text of [app.prompts.at(-1), app.emails.at(-1).body]) {
+    assert.ok(text.includes(`Forecast (today is ${today}):\n  ${today}: 0 mm rain`), "Don't list forecast dates alone. Do say which date is today, or the report calls today's rain \"tomorrow\".");
+  }
   assert.match(app.prompts.at(-1), /Water only when soil moisture is below the bottom of its target/);
 });

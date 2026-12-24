@@ -8,7 +8,7 @@ An email titled "root-cause daily report" arrives around 8am.
 
 ## Driving it with npm run check
 `checks/agents.js` sends the report from replayed readings. Proof: the email holds the right low and high,
-and the prompt holds the watering rule.
+the forecast heading names today's date, and the prompt holds the watering rule.
 
 ## Gotchas
 The summary wording comes from the model, so only a run on the real model proves it reads well.

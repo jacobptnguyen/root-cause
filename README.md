@@ -260,6 +260,56 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 12, afternoon, seen from above. The seedlings in both planters are bigger, and the sensor planter's are still ahead.*
 
+## Day 13
+
+<img src="photos/grow/day-13-report-email.jpg" alt="Daily report email on December 19: soil 86% with a range of 79 to 86%, soil temperature 10.1 to 17.3°C, light 12.8 mol/m² a day, 6.9 mm of rain forecast for December 20 and 3.3 mm for December 21, no agent emails in the last 24 hours" width="400">
+
+*December 19: the daily report. Soil, soil temperature and light were all inside their targets, so no watering. Rain is forecast for December 20 and 21. No agent emails went out.*
+
+<img src="photos/grow/day-13.jpg" alt="Both planters from above in the afternoon sun on day 13, with small seedlings in both and denser clusters in the sensor planter" width="400">
+
+*Day 13, afternoon, seen from above. The sensor planter still has more seedlings than my mom's.*
+
+## Day 14
+
+<img src="photos/grow/day-14-report-email.jpg" alt="Daily report email on December 20: soil 85% with a range of 78 to 87%, soil temperature 10.1 to 16.8°C, light 10.6 mol/m² a day, 8.1 mm of rain forecast for December 20 and 3.3 mm for December 21, no agent emails in the last 24 hours" width="400">
+
+*December 20: the daily report. The soil stayed between 78% and 87%, so no watering. The light was 10.6 mol/m² a day, under the 12 to 15 target. Rain is forecast for the same day and the next. No agent emails went out.*
+
+<img src="photos/grow/day-14.jpg" alt="Both planters from above on the evening of day 14, with seedlings in both and the densest clusters in the sensor planter" width="400">
+
+*Day 14, evening, seen from above. The seedlings are filling in on the right side of the sensor planter.*
+
+## Day 15
+
+<img src="photos/grow/day-15-report-email.jpg" alt="Daily report email on December 21: soil 84% with a range of 78 to 86%, soil temperature 10.9 to 17.2°C, light 11.1 mol/m² a day, 6.1 mm of rain forecast for December 21, no agent emails in the last 24 hours" width="400">
+
+*December 21: the daily report. The soil stayed inside its target, so no watering, and the light was just under its target at 11.1 mol/m² a day. The report called the December 21 rain "tomorrow", but that was the day it was sent. No agent emails went out.*
+
+<img src="photos/grow/day-15.jpg" alt="Both planters from above on the evening of day 15, with leafy clusters along the right side of the sensor planter and smaller groups in the other" width="400">
+
+*Day 15, evening, seen from above. The clusters in the sensor planter are thicker, and my mom's seedlings are bigger too.*
+
+## Day 16
+
+<img src="photos/grow/day-16-report-email.jpg" alt="Daily report email on December 22: soil 83% with a range of 78 to 84%, soil temperature 7 to 14.5°C, light 6.6 mol/m² a day, 2.8 mm of rain forecast for December 24, no agent emails in the last 24 hours" width="400">
+
+*December 22: the daily report. The first report in the bulbing stage, which has the same 60 to 90% soil target. No watering. The light was 6.6 mol/m² a day, about half the target, and the soil cooled to 7°C, below the 10 to 18°C best range. No agent emails went out.*
+
+<img src="photos/grow/day-16.jpg" alt="Both planters from above on the evening of day 16, with leafy clusters in the sensor planter and scattered seedlings in the other" width="400">
+
+*Day 16, evening, seen from above. The sensor planter is still ahead of my mom's.*
+
+## Day 17
+
+<img src="photos/grow/day-17-report-email.jpg" alt="Daily report email on December 23: soil 79% with a range of 77 to 84%, soil temperature 6.5 to 14.3°C, light 12.9 mol/m² a day, 4.6 mm of rain forecast for December 24 and 6.9 mm for December 25, no agent emails in the last 24 hours" width="400">
+
+*December 23: the daily report. The light was back inside its target at 12.9 mol/m² a day. The soil was at 79%, so no watering, and it cooled to 6.5°C. Rain is forecast for December 24 and 25. No agent emails went out.*
+
+<img src="photos/grow/day-17.jpg" alt="Both planters from above on the afternoon of day 17, with larger leaves in both and the densest clusters in the sensor planter" width="400">
+
+*Day 17, afternoon, seen from above. The leaves are bigger in both planters than on day 13.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |

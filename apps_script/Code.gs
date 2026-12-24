@@ -89,6 +89,8 @@ function currentStage() {
   return 'bulbing'; // past day 30, keep using the last band
 }
 
+const localDay_ = t => Utilities.formatDate(new Date(t), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+
 // US National Weather Service: no key, and no daily cap shared with every other Apps Script user.
 function getForecast_() {
   const fetchJson = url => {
@@ -99,9 +101,7 @@ function getForecast_() {
   const lat = Number(PROPS.getProperty('LAT')).toFixed(4);
   const lon = Number(PROPS.getProperty('LON')).toFixed(4);
   const grid = fetchJson(fetchJson(`https://api.weather.gov/points/${lat},${lon}`).forecastGridData);
-  const tz = Session.getScriptTimeZone();
-  const dayOf = t => Utilities.formatDate(new Date(t), tz, 'yyyy-MM-dd');
-  return { daily: nwsDaily(grid, dayOf, dayOf(Date.now())) };
+  return { daily: nwsDaily(grid, localDay_, localDay_(Date.now())) };
 }
 
 // Grid periods -> the next 3 local days of rain (mm) and high (C). A period counts on the day it starts.
@@ -373,7 +373,7 @@ function demo() {
   eq(parseAgentJson(''), null);
   eq(stats([50, '', 54]), { now: 54, min: 50, max: 54 });
   eq(stats(['']), null);
-  const txt = dailyReportText([[0, 50, 900, 17], [0, 54, 1800, '']], null, [], null);
+  const txt = dailyReportText([[0, 50, 900, 17], [0, 54, 1800, '']], null, [], null, '2026-12-13');
   if (!/Soil moisture: now 54%, low 50%, high 54%/.test(txt) || !/unavailable/.test(txt) || !/none/.test(txt)) throw new Error(txt);
   eq(sensorFault(17, 20000), '');
   eq(sensorFault('', ''), '');                                  // gaps are not faults
@@ -430,7 +430,7 @@ const fmtStats = (s, unit) => s
   ? `now ${round1(s.now)}${unit}, low ${round1(s.min)}${unit}, high ${round1(s.max)}${unit}`
   : 'no readings';
 
-function dailyReportText(rows, forecast, pings, stage) {
+function dailyReportText(rows, forecast, pings, stage, today) {
   const soil = stats(rows.map(r => r[1]));
   const temp = stats(rows.map(r => r[3]));
   const luxVals = rows.map(r => r[2]).filter(x => typeof x === 'number');
@@ -448,7 +448,7 @@ function dailyReportText(rows, forecast, pings, stage) {
     `Light: ${luxVals.length ? `peak ${Math.round(Math.max(...luxVals))} lux, ` +
       `about ${round1(dli)} mol/m2 over the last 24h (target ${TARGETS.dli_mol_per_m2_day.min}-${TARGETS.dli_mol_per_m2_day.max})` : 'no readings'}`,
     '',
-    'Forecast:'
+    `Forecast (today is ${today}):`
   ];
   if (forecast) {
     forecast.time.forEach((day, i) => {
@@ -479,7 +479,7 @@ function sendDailyReport(e) {
     .filter(r => r[0] instanceof Date && r[0].getTime() >= since && r[1] === true).map(r => r[2]);
   let forecast = null;
   try { forecast = getForecast_().daily; } catch (err) { console.warn(err.message); } // report goes out without it
-  const numbers = dailyReportText(rows, forecast, pings, currentStage());
+  const numbers = dailyReportText(rows, forecast, pings, currentStage(), localDay_(Date.now()));
   const summary = callClaude_(REPORT_PROMPT + numbers, REPORT_MODEL, 4000); // room for thinking before the text
   mailMe_('root-cause daily report', (summary ? summary + '\n\n--- the numbers ---\n' : '') + numbers);
 }
