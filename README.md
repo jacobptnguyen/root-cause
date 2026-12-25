@@ -310,6 +310,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 17, afternoon, seen from above. The leaves are bigger in both planters than on day 13.*
 
+## Day 18
+
+<img src="photos/grow/day-18-report-email.jpg" alt="Daily report email on December 24: soil 81% with a range of 76 to 83%, soil temperature 6.2 to 13.3°C, light 11.8 mol/m² a day, rain forecast for all 3 days with 19.6 mm on December 26, no agent emails in the last 24 hours" width="400">
+
+*December 24: the daily report. The soil was at 81%, so no watering. Rain is forecast for the next 3 days, and the report warned that the 19.6 mm on December 26 could push the soil over 90%. The light was just under its target at 11.8 mol/m² a day. No agent emails went out.*
+
+<img src="photos/grow/day-18.jpg" alt="Both planters from above on the evening of day 18, with crowded leafy clusters along the right side of the sensor planter and smaller groups in the other" width="400">
+
+*Day 18, evening, seen from above. The clusters in the sensor planter are crowded now, and my mom's seedlings have more space between them.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
