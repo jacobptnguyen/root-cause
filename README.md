@@ -320,6 +320,36 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 18, evening, seen from above. The clusters in the sensor planter are crowded now, and my mom's seedlings have more space between them.*
 
+## Day 19
+
+<img src="photos/grow/day-19-report-email.jpg" alt="Daily report email on December 25: soil 78% with a range of 75 to 82%, soil temperature 6.8 to 10.8°C, light 6.5 mol/m² a day, 7.1 mm of rain forecast for December 25 and 15.5 mm for December 26, no agent emails in the last 24 hours" width="400">
+
+*December 25: the daily report. The soil was at 78%, so no watering. The light was about half its target at 6.5 mol/m² a day. The rain forecast for December 26 dropped from 19.6 mm to 15.5 mm. No agent emails went out.*
+
+<img src="photos/grow/day-19.jpg" alt="Both planters from above on the evening of day 19, with dense leafy clusters along the right side of the sensor planter and smaller groups in the other" width="400">
+
+*Day 19, evening, seen from above. The sensor planter is still the fuller of the two.*
+
+## Day 20
+
+<img src="photos/grow/day-20-report-email.jpg" alt="Daily report email on December 26: soil 80% with a range of 75 to 81%, soil temperature 10.4 to 16.4°C, light 13 mol/m² a day, 10.4 mm of rain forecast for December 26 and 15.5 mm for December 28, no agent emails in the last 24 hours" width="400">
+
+*December 26: the daily report. The soil was at 80%, so no watering. The light was back inside its target at 13 mol/m² a day, and the soil stayed above 10°C. The rain forecast for the day dropped again, to 10.4 mm. No agent emails went out.*
+
+<img src="photos/grow/day-20.jpg" alt="Both planters from above on the afternoon of day 20, with wet concrete beside them and leafy clusters in the sensor planter" width="400">
+
+*Day 20, afternoon, seen from above. The patio beside the planters is wet.*
+
+## Day 21
+
+<img src="photos/grow/day-21-report-email.jpg" alt="Daily report email on December 27: soil 76% with a range of 74 to 81%, soil temperature 10.3 to 13.5°C, light 1.9 mol/m² a day, no rain forecast for December 27, then 12.4 mm for December 28 and 19.1 mm for December 29, no agent emails in the last 24 hours" width="400">
+
+*December 27: the daily report. The soil was at 76% and peaked at 81% over the last 24 hours, so it never passed the 90% the day 18 report warned about. The light was far below its target at 1.9 mol/m² a day. Rain is forecast for December 28 and 29. No agent emails went out.*
+
+<img src="photos/grow/day-21.jpg" alt="Both planters from above in the afternoon sun on day 21, with leafy clusters filling the right side of the sensor planter and smaller groups in the other" width="400">
+
+*Day 21, afternoon, seen from above. The clusters in the sensor planter are still crowded, and my mom's seedlings still have more space.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
