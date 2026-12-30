@@ -350,6 +350,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 21, afternoon, seen from above. The clusters in the sensor planter are still crowded, and my mom's seedlings still have more space.*
 
+## Day 23
+
+<img src="photos/grow/day-23-report-email.jpg" alt="Daily report email on December 29: soil 79% with a range of 73 to 80%, soil temperature 10.1 to 12.4°C, light 2.1 mol/m² a day, 25.9 mm of rain forecast for December 29, 18.8 mm for December 30 and 20.6 mm for December 31, no agent emails in the last 24 hours" width="400">
+
+*December 29: the daily report. The soil was at 79%, so no watering. The light was far below its target at 2.1 mol/m² a day, and the soil was just inside its best temperature range at 10.1°C. About 65 mm of rain is forecast over three days. No agent emails went out.*
+
+<img src="photos/grow/day-23.jpg" alt="Both planters from above on the evening of day 23, after some seedlings were moved from the sensor planter on the right to the other planter on the left" width="400">
+
+*Day 23, evening, seen from above, after thinning. We moved the thinned seedlings from the sensor planter into my mom's, so from here on her planter holds seedlings from both.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
