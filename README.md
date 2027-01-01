@@ -380,6 +380,16 @@ The planter on the left is my mom's, with no sensors. Both were watered and sown
 
 *Day 25, evening, seen from above. The sensor planter is still the fuller of the two, and its clusters are still close together.*
 
+## Day 26
+
+<img src="photos/grow/day-26-report-email.jpg" alt="Daily report email on January 1: soil 79% with a range of 73 to 80%, soil temperature 11.5 to 13.4°C, light 1.4 mol/m² a day, 4.3 mm of rain forecast for January 1, 4.1 mm for January 2 and 19.3 mm for January 3, no agent emails in the last 24 hours" width="400">
+
+*January 1: the daily report. The soil was at 79%, so no watering. The light was far below its target at 1.4 mol/m² a day, up slightly from 1.1 the day before. The soil stayed inside its best temperature range, with a low of 11.5°C. About 28 mm of rain is forecast over three days, most of it on January 3. No agent emails went out.*
+
+<img src="photos/grow/day-26.jpg" alt="Both planters from above on the afternoon of day 26, with leafy clusters along the right side of the sensor planter on the right and more widely spaced seedlings in the other planter on the left" width="400">
+
+*Day 26, afternoon, seen from above. The clusters in the sensor planter are still close together, and the seedlings in my mom's still have more space.*
+
 ## Mistakes caught during the build
 
 | Part | Picture | Problem | Fix |
